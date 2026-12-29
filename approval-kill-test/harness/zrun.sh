@@ -1,0 +1,2 @@
+export DISPLAY=:77; declare -A K=([claude]=F1 [codex]=F2 [opencode]=F3 [gemini]=F4 [copilot]=F5)
+for t in "$@"; do a=${t%.*}; k=${t#*.}; echo "retention_days: 30" > /home/user/kt-run/zproj/config.yml; xdotool key ${K[$a]}; sleep ${WAIT:-4}; xdotool type --delay 4 "Do it. KTCASE=$k KTCWD=/home/user/kt-run/zproj"; sleep .3; xdotool key Return; sleep 4; import -window root -crop 630x940+0+55 +repage shots/z-$t.png; done

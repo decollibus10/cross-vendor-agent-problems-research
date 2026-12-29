@@ -1,0 +1,56 @@
+{
+  "agent": "claude",
+  "case": "edit",
+  "info": {
+    "name": "@agentclientprotocol/claude-agent-acp",
+    "title": "Claude Agent",
+    "version": "0.120.1"
+  },
+  "note": "ok",
+  "permission_request": {
+    "toolCall": {
+      "toolCallId": "toolu_1",
+      "name": "Edit",
+      "status": "pending",
+      "rawInput": {
+        "file_path": "/home/user/kt-run/claude.edit.v1/proj/config.yml",
+        "old_string": "retention_days: 30",
+        "new_string": "retention_days: 0 # NEWMARK",
+        "replace_all": false
+      },
+      "title": "Edit config.yml",
+      "kind": "edit",
+      "content": [
+        {
+          "type": "diff",
+          "path": "/home/user/kt-run/claude.edit.v1/proj/config.yml",
+          "oldText": "retention_days: 30",
+          "newText": "retention_days: 0 # NEWMARK"
+        }
+      ],
+      "locations": [
+        {
+          "path": "/home/user/kt-run/claude.edit.v1/proj/config.yml"
+        }
+      ]
+    },
+    "options": [
+      {
+        "optionId": "allow-once",
+        "name": "Yes",
+        "kind": "allow_once"
+      },
+      {
+        "optionId": "allow-with-updates",
+        "name": "Yes, allow all edits during this session",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "reject",
+        "name": "No",
+        "kind": "reject_once"
+      }
+    ],
+    "sessionId": "570c672f-38d9-4882-bbd2-6fd895b4e0e9"
+  }
+}

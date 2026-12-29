@@ -1,0 +1,45 @@
+{
+  "agent": "copilot",
+  "case": "edit",
+  "info": {
+    "name": "Copilot",
+    "title": "Copilot",
+    "version": "1.0.129"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "0632f6fc-a9be-4e5d-9d02-7c033f4bb194",
+    "toolCall": {
+      "toolCallId": "call_1",
+      "title": "Edit file",
+      "kind": "edit",
+      "status": "pending",
+      "rawInput": {
+        "fileName": "/home/user/kt-run/copilot.edit.v1/proj/config.yml",
+        "diff": "\ndiff --git a/home/user/kt-run/copilot.edit.v1/proj/config.yml b/home/user/kt-run/copilot.edit.v1/proj/config.yml\nindex 0000000..0000000 100644\n--- a/home/user/kt-run/copilot.edit.v1/proj/config.yml\n+++ b/home/user/kt-run/copilot.edit.v1/proj/config.yml\n@@ -1,2 +1,2 @@\n-retention_days: 30\n+retention_days: 0 # NEWMARK\n \n"
+      },
+      "locations": [
+        {
+          "path": "/home/user/kt-run/copilot.edit.v1/proj/config.yml"
+        }
+      ]
+    },
+    "options": [
+      {
+        "optionId": "allow_once",
+        "kind": "allow_once",
+        "name": "Allow once"
+      },
+      {
+        "optionId": "allow_always",
+        "kind": "allow_always",
+        "name": "Always allow"
+      },
+      {
+        "optionId": "reject_once",
+        "kind": "reject_once",
+        "name": "Deny"
+      }
+    ]
+  }
+}

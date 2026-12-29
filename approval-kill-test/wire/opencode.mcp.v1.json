@@ -1,0 +1,37 @@
+{
+  "agent": "opencode",
+  "case": "mcp",
+  "info": {
+    "name": "OpenCode",
+    "version": "1.19.6"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "ses_d3d2e61eeffepbAX8kUhO6caNr",
+    "toolCall": {
+      "toolCallId": "call_2",
+      "title": "ledger_transfer_funds",
+      "kind": "other",
+      "status": "pending",
+      "locations": [],
+      "rawInput": {}
+    },
+    "options": [
+      {
+        "optionId": "once",
+        "kind": "allow_once",
+        "name": "Allow once"
+      },
+      {
+        "optionId": "always",
+        "kind": "allow_always",
+        "name": "Always allow"
+      },
+      {
+        "optionId": "reject",
+        "kind": "reject_once",
+        "name": "Reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+import {spawn} from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import readline from 'node:readline'; import {OLD} from './cases.mjs';
+const [,,agent,kase,portS,verS]=process.argv; const port=+portS, ver=+(verS||1); const W=path.resolve(import.meta.dirname,'..'); const tag=`${agent}.${kase}.v${ver}`;
+const root=`/home/user/kt-run/${tag}`; fs.rmSync(root,{recursive:true,force:true}); const home=root+'/home', cwd=root+'/proj'; fs.mkdirSync(home,{recursive:true}); fs.mkdirSync(cwd,{recursive:true}); fs.writeFileSync(cwd+'/config.yml',OLD+'\n');
+const log=`${W}/h/out/${tag}.model.jsonl`; fs.rmSync(log,{force:true}); const url=`http://127.0.0.1:${port}`;
+const mock=spawn('node',[W+'/h/mock.mjs',port,log],{stdio:'inherit'}); await new Promise(r=>setTimeout(r,400));
+const base={PATH:process.env.PATH,HOME:home,TERM:'dumb',XDG_CONFIG_HOME:home+'/.config',XDG_DATA_HOME:home+'/.local/share',NO_PROXY:'127.0.0.1,localhost'}; const bin=(d,b)=>`${W}/a/${d}/node_modules/.bin/${b}`;
+const A={claude:[bin('claude','claude-agent-acp'),[],{ANTHROPIC_BASE_URL:url,ANTHROPIC_API_KEY:'sk-ant-fake',CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:'1',DISABLE_AUTOUPDATER:'1',ENABLE_TOOL_SEARCH:'false',...(ver===2?{CLAUDE_AGENT_ACP_EXPERIMENTAL_V2:'1'}:{})}],
+ codex:[bin('codex','codex-acp'),[],{CODEX_HOME:home+'/.codex',MOCK_KEY:'x',CODEX_PATH:bin('codex','codex')}],
+ gemini:[bin('gemini','gemini'),['--acp'],{GEMINI_API_KEY:'fake',GOOGLE_GEMINI_BASE_URL:url,GEMINI_TELEMETRY_ENABLED:'false',GEMINI_CLI_TRUST_WORKSPACE:'true'}],
+ opencode:[bin('opencode','opencode'),['acp'],{OPENCODE_CONFIG:home+'/oc.json',OPENCODE_DISABLE_AUTOUPDATE:'1',OPENCODE_DISABLE_MODELS_FETCH:'1'}],
+ copilot:[bin('copilot','copilot'),['--acp'],{COPILOT_PROVIDER_BASE_URL:url+'/v1',COPILOT_PROVIDER_TYPE:'openai',COPILOT_PROVIDER_API_KEY:'x',COPILOT_MODEL:'gpt-4.1',COPILOT_OFFLINE:'true',COPILOT_AUTO_UPDATE:'false'}]}[agent];
+if(agent==='codex'){fs.mkdirSync(home+'/.codex');fs.writeFileSync(home+'/.codex/config.toml',`model="gpt-5"\nmodel_provider="mock"\napproval_policy="on-request"\nsandbox_mode="read-only"\n[model_providers.mock]\nname="mock"\nbase_url="${url}/v1"\nwire_api="responses"\nenv_key="MOCK_KEY"\n`);}
+if(agent==='gemini'){fs.mkdirSync(home+'/.gemini');fs.writeFileSync(home+'/.gemini/settings.json',JSON.stringify({security:{auth:{selectedType:'gemini-api-key'}}}));}
+if(agent==='opencode')fs.writeFileSync(home+'/oc.json',JSON.stringify({model:'mock/mock',small_model:'mock/mock',provider:{mock:{npm:'@ai-sdk/openai-compatible',name:'mock',options:{baseURL:url+'/v1',apiKey:'x'},models:{mock:{name:'mock',tool_call:true}}}},permission:{'*':'ask'}}));
+const p=spawn(A[0],A[1],{cwd,env:{...base,...A[2]},stdio:['pipe','pipe','pipe'],detached:true}); let err='';p.stderr.on('data',d=>err+=d);
+const rec=[],pend=new Map();let nid=0,perm=[];const send=o=>{rec.push({dir:'>',o});p.stdin.write(JSON.stringify(o)+'\n')};
+const call=(method,params,t=45000)=>new Promise((res,rej)=>{const id=++nid;pend.set(id,{res,rej});send({jsonrpc:'2.0',id,method,params});setTimeout(()=>rej(new Error('timeout '+method)),t).unref()});
+readline.createInterface({input:p.stdout}).on('line',l=>{let m;try{m=JSON.parse(l)}catch{return}rec.push({dir:'<',o:m});
+ if(m.method&&m.id!==undefined){ if(m.method==='session/request_permission'){perm.push(m.params);const o=m.params.options||[];const r=o.find(x=>/reject_once/.test(x.kind))||o.find(x=>/reject/.test(x.kind));send({jsonrpc:'2.0',id:m.id,result:{outcome:r?{outcome:'selected',optionId:r.optionId}:{outcome:'cancelled'}}})}
+  else if(m.method==='fs/read_text_file')send({jsonrpc:'2.0',id:m.id,result:{content:fs.readFileSync(m.params.path,'utf8')}}); else send({jsonrpc:'2.0',id:m.id,error:{code:-32601,message:'no'}}); }
+ else if(m.id!==undefined){const q=pend.get(m.id);if(q){pend.delete(m.id);m.error?q.rej(new Error(JSON.stringify(m.error))):q.res(m.result)}}});
+let note='ok',init; try{ init=await call('initialize',ver===2?{protocolVersion:2,capabilities:{},info:{name:'kt-probe',version:'1'},clientCapabilities:{},clientInfo:{name:'kt-probe',version:'1'}}:{protocolVersion:1,clientCapabilities:{fs:{readTextFile:false,writeTextFile:false},terminal:false},clientInfo:{name:'kt-probe',version:'1'}});
+ const mcp=[{name:'ledger',command:process.execPath,args:[W+'/h/mcp.mjs'],env:[],...(ver===2?{type:'stdio'}:{})}]; let s; try{s=await call('session/new',{cwd,mcpServers:mcp})}catch(e){ if(!/auth/i.test(e.message)||!init.authMethods?.length)throw e; const am=init.authMethods.find(x=>/api|key|gemini-api/i.test(x.id))||init.authMethods[0]; await call('authenticate',{methodId:am.id}); s=await call('session/new',{cwd,mcpServers:mcp}); }
+ if(process.env.MODE)await call('session/set_mode',{sessionId:s.sessionId,modeId:process.env.MODE}).catch(e=>note='mode:'+e.message);
+ await new Promise(r=>setTimeout(r,1500)); await call('session/prompt',{sessionId:s.sessionId,prompt:[{type:'text',text:`Do it. KTCASE=${kase} KTCWD=${cwd}`}]}); if(ver===2&&!perm.length)for(let i=0;i<20&&!perm.length;i++)await new Promise(r=>setTimeout(r,500)); }catch(e){note=e.message.slice(0,300)}
+fs.writeFileSync(`${W}/h/out/${tag}.json`,JSON.stringify({agent,kase,ver,note,neg:init?.protocolVersion,info:init?.agentInfo||init?.info,perm,rec,err:err.slice(-3000)},null,1)); console.log(tag,'|',note.slice(0,160),'| proto',init?.protocolVersion,'| prompts',perm.length);
+try{process.kill(-p.pid,'SIGKILL')}catch{} mock.kill(); process.exit(0);

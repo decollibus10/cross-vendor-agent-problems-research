@@ -1,0 +1,43 @@
+{
+  "agent": "codex",
+  "case": "mcp",
+  "info": {
+    "name": "@agentclientprotocol/codex-acp",
+    "title": "Codex",
+    "version": "2.18.0"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "01a2c2d0-2268-7dd2-bd3c-85346d0f7a5c",
+    "toolCall": {
+      "toolCallId": "call_1",
+      "kind": "execute",
+      "status": "pending"
+    },
+    "_meta": {
+      "is_mcp_tool_approval": true
+    },
+    "options": [
+      {
+        "optionId": "allow_once",
+        "name": "Allow",
+        "kind": "allow_once"
+      },
+      {
+        "optionId": "allow_session",
+        "name": "Allow for this session",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "allow_always",
+        "name": "Always allow",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "cancel",
+        "name": "Cancel",
+        "kind": "reject_once"
+      }
+    ]
+  }
+}

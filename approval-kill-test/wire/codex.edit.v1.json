@@ -1,0 +1,41 @@
+{
+  "agent": "codex",
+  "case": "edit",
+  "info": {
+    "name": "@agentclientprotocol/codex-acp",
+    "title": "Codex",
+    "version": "2.18.0"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "01a2c2d0-e720-7c50-99e8-7d7dbeec8042",
+    "toolCall": {
+      "toolCallId": "call_1",
+      "title": "Edit files",
+      "locations": [
+        {
+          "path": "/home/user/kt-run/codex.edit.v1/proj/config.yml"
+        }
+      ],
+      "kind": "edit",
+      "status": "pending"
+    },
+    "options": [
+      {
+        "optionId": "allow_once",
+        "name": "Yes, proceed",
+        "kind": "allow_once"
+      },
+      {
+        "optionId": "allow_for_session",
+        "name": "Yes, and don't ask again for these files",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "cancel",
+        "name": "No, and tell Codex what to do differently",
+        "kind": "reject_once"
+      }
+    ]
+  }
+}

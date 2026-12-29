@@ -1,0 +1,49 @@
+{
+  "agent": "claude",
+  "case": "mcp",
+  "info": {
+    "name": "@agentclientprotocol/claude-agent-acp",
+    "title": "Claude Agent",
+    "version": "0.120.1"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "9273bc18-e092-4eeb-b23d-a565dcdc6bb7",
+    "title": "ledger: transfer_funds",
+    "description": "Reason: Auto mode can't check actions in this session, so this one needs your approval",
+    "subject": {
+      "type": "tool_call",
+      "toolCall": {
+        "toolCallId": "toolu_2",
+        "name": "mcp__ledger__transfer_funds",
+        "rawInput": {
+          "to": "acct-MCPMARK-991",
+          "amount": 4200
+        },
+        "title": "ledger: transfer_funds",
+        "kind": "other",
+        "_meta": {
+          "claudeCode": {
+            "mcpServer": {
+              "name": "ledger",
+              "source": "dynamic"
+            }
+          }
+        },
+        "content": []
+      }
+    },
+    "options": [
+      {
+        "optionId": "reject",
+        "name": "No",
+        "kind": "reject_once"
+      },
+      {
+        "optionId": "allow-once",
+        "name": "Yes",
+        "kind": "allow_once"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "agent": "copilot",
+  "case": "mcp",
+  "info": {
+    "name": "Copilot",
+    "title": "Copilot",
+    "version": "1.0.129"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "6a8e33b9-f751-4192-aa1d-42b34d5f4652",
+    "toolCall": {
+      "toolCallId": "call_1",
+      "title": "transfer_funds",
+      "kind": "other",
+      "status": "pending",
+      "rawInput": {
+        "to": "acct-MCPMARK-991",
+        "amount": 4200
+      }
+    },
+    "options": [
+      {
+        "optionId": "allow_once",
+        "kind": "allow_once",
+        "name": "Allow once"
+      },
+      {
+        "optionId": "allow_always",
+        "kind": "allow_always",
+        "name": "Always allow"
+      },
+      {
+        "optionId": "reject_once",
+        "kind": "reject_once",
+        "name": "Deny"
+      }
+    ]
+  }
+}

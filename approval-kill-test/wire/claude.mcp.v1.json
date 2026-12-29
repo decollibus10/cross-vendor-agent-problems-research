@@ -1,0 +1,51 @@
+{
+  "agent": "claude",
+  "case": "mcp",
+  "info": {
+    "name": "@agentclientprotocol/claude-agent-acp",
+    "title": "Claude Agent",
+    "version": "0.120.1"
+  },
+  "note": "ok",
+  "permission_request": {
+    "toolCall": {
+      "toolCallId": "toolu_1",
+      "name": "mcp__ledger__transfer_funds",
+      "status": "pending",
+      "rawInput": {
+        "to": "acct-MCPMARK-991",
+        "amount": 4200
+      },
+      "title": "ledger: transfer_funds",
+      "kind": "other",
+      "content": [],
+      "_meta": {
+        "claudeCode": {
+          "toolName": "mcp__ledger__transfer_funds",
+          "mcpServer": {
+            "name": "ledger",
+            "source": "dynamic"
+          }
+        }
+      }
+    },
+    "options": [
+      {
+        "optionId": "allow-once",
+        "name": "Yes",
+        "kind": "allow_once"
+      },
+      {
+        "optionId": "allow-with-updates",
+        "name": "Yes, and don't ask again for Transfer Funds commands",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "reject",
+        "name": "No",
+        "kind": "reject_once"
+      }
+    ],
+    "sessionId": "cece5551-afac-439d-9cef-647188e7f626"
+  }
+}

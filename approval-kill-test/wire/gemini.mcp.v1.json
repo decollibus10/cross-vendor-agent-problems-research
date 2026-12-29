@@ -1,0 +1,51 @@
+{
+  "agent": "gemini",
+  "case": "mcp",
+  "info": {
+    "name": "gemini-cli",
+    "title": "Gemini CLI",
+    "version": "0.74.1"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "01990895-fd31-4cca-ac9f-2b91952e0d15",
+    "options": [
+      {
+        "optionId": "proceed_always_server",
+        "name": "Allow all \"ledger\" server tools for this session",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "proceed_always_tool",
+        "name": "Allow tool \"transfer_funds\" for this session",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "proceed_once",
+        "name": "Allow",
+        "kind": "allow_once"
+      },
+      {
+        "optionId": "cancel",
+        "name": "Reject",
+        "kind": "reject_once"
+      }
+    ],
+    "toolCall": {
+      "toolCallId": "mcp_ledger_transfer_funds__mcp_ledger_transfer_funds_1798564754664_0",
+      "status": "pending",
+      "title": "transfer_funds(to: acct-MCPMARK-991, amount: 4200)",
+      "content": [],
+      "locations": [],
+      "kind": "other",
+      "_meta": {
+        "gemini-cli": {
+          "mcp": {
+            "server_name": "ledger",
+            "tool_name": "transfer_funds"
+          }
+        }
+      }
+    }
+  }
+}

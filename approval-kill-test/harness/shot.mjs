@@ -1,0 +1,8 @@
+import {createRequire} from 'node:module'; const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright'); import fs from 'node:fs'; import {execFileSync} from 'node:child_process';
+const [,,...only]=process.argv; const R='/home/user/kt-run'; const pr=execFileSync('./t3.sh',['pair'],{encoding:'utf8'}); const url=pr.match(/http:\/\/127\.0\.0\.1:18500\/pair#token=\S+/)[0];
+const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1280,height:900},deviceScaleFactor:2}); const p=await c.newPage(); await p.goto(url); await p.waitForTimeout(2500);
+for(const t of ['Continue','Pair','Connect']){const x=p.getByRole('button',{name:t}); if(await x.count()){await x.first().click().catch(()=>{});await p.waitForTimeout(1500);}}
+await p.waitForTimeout(1500); console.log('at',p.url().replace(/token=.*/,'')); await p.screenshot({path:'shots/home.png'});
+for(const l of fs.readFileSync(R+'/threads.txt','utf8').trim().split('\n')){const [a,k]=l.split(' '); if(only.length&&!only.includes(a))continue; const name=`${a} ${k}`; const row=p.getByText(name,{exact:true}).first(); if(!await row.count()){console.log(name,'NO ROW');continue;} await row.click(); const card=p.locator('[data-v2-item-type="approval_request"]').last(); try{await card.waitFor({timeout:6000})}catch{console.log(name,'NO CARD');await p.screenshot({path:`shots/${a}-${k}-none.png`});continue;} await p.waitForTimeout(500);
+ const txt=(await card.innerText()).replace(/\s+/g,' '); fs.writeFileSync(`shots/${a}-${k}.txt`,txt); await card.screenshot({path:`shots/${a}-${k}-card.png`}); await p.screenshot({path:`shots/${a}-${k}.png`}); console.log(`${name} :: ${txt.length>330?txt.slice(0,130)+' …['+txt.length+']… '+txt.slice(-160):txt}`);}
+await b.close();

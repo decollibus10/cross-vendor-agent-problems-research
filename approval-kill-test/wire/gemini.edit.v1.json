@@ -1,0 +1,52 @@
+{
+  "agent": "gemini",
+  "case": "edit",
+  "info": {
+    "name": "gemini-cli",
+    "title": "Gemini CLI",
+    "version": "0.74.1"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "ec700c6d-5ed3-4b86-ae0c-79269aea2abc",
+    "options": [
+      {
+        "optionId": "proceed_always",
+        "name": "Allow for this session",
+        "kind": "allow_always"
+      },
+      {
+        "optionId": "proceed_once",
+        "name": "Allow",
+        "kind": "allow_once"
+      },
+      {
+        "optionId": "cancel",
+        "name": "Reject",
+        "kind": "reject_once"
+      }
+    ],
+    "toolCall": {
+      "toolCallId": "replace__replace_1798564803872_0",
+      "status": "pending",
+      "title": "config.yml: retention_days: 30 => retention_days: 0 # NEWMARK",
+      "content": [
+        {
+          "type": "diff",
+          "path": "/home/user/kt-run/gemini.edit.v1/proj/config.yml",
+          "oldText": "retention_days: 30\n",
+          "newText": "retention_days: 0 # NEWMARK\n",
+          "_meta": {
+            "kind": "modify"
+          }
+        }
+      ],
+      "locations": [
+        {
+          "path": "/home/user/kt-run/gemini.edit.v1/proj/config.yml"
+        }
+      ],
+      "kind": "edit"
+    }
+  }
+}

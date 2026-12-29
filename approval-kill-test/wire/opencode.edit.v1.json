@@ -1,0 +1,52 @@
+{
+  "agent": "opencode",
+  "case": "edit",
+  "info": {
+    "name": "OpenCode",
+    "version": "1.19.6"
+  },
+  "note": "ok",
+  "permission_request": {
+    "sessionId": "ses_d3d2f0efbffepsNTsFo8x8aSPb",
+    "toolCall": {
+      "toolCallId": "call_2",
+      "title": "/home/user/kt-run/opencode.edit.v1/proj/config.yml",
+      "kind": "edit",
+      "status": "pending",
+      "locations": [
+        {
+          "path": "/home/user/kt-run/opencode.edit.v1/proj/config.yml"
+        }
+      ],
+      "rawInput": {
+        "filepath": "/home/user/kt-run/opencode.edit.v1/proj/config.yml",
+        "diff": "Index: /home/user/kt-run/opencode.edit.v1/proj/config.yml\n===================================================================\n--- /home/user/kt-run/opencode.edit.v1/proj/config.yml\n+++ /home/user/kt-run/opencode.edit.v1/proj/config.yml\n@@ -1,1 +1,1 @@\n-retention_days: 30\n+retention_days: 0 # NEWMARK\n"
+      },
+      "content": [
+        {
+          "type": "diff",
+          "path": "/home/user/kt-run/opencode.edit.v1/proj/config.yml",
+          "oldText": "retention_days: 30\n",
+          "newText": "retention_days: 0 # NEWMARK\n"
+        }
+      ]
+    },
+    "options": [
+      {
+        "optionId": "once",
+        "kind": "allow_once",
+        "name": "Allow once"
+      },
+      {
+        "optionId": "always",
+        "kind": "allow_always",
+        "name": "Always allow"
+      },
+      {
+        "optionId": "reject",
+        "kind": "reject_once",
+        "name": "Reject"
+      }
+    ]
+  }
+}
