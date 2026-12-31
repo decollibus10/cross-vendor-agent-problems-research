@@ -1,5 +1,7 @@
 # cross-vendor-agent-problems-research
 
+Research by Christian DeCollibus, who builds [OneRoom](https://1room.dev/).
+
 Looking for real, unsolved problems for people who use AI agents from more than one vendor.
 
 - [REPORT.md](REPORT.md): the research, with 2 surviving ideas, 13 rejected ones and links to the evidence.
